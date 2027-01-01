@@ -79,6 +79,11 @@ export function mobilHD(A, nama, { bentuk: jenis = 'hatch', warna = '#d8231c', p
   // dalam: jok, dasbor, setir
   kursi(-0.36, 0.52, 0.1, g); kursi(0.36, 0.52, 0.1, g); add(bx(1.24, 0.15, 0.46, 2, 0.05), S('', '#4a4450', 0.85), 0, 0.52, -0.86, g); add(bx(1.24, 0.56, 0.13, 2, 0.05), S('', '#4a4450', 0.85), 0, 0.86, -1.1, g, [-0.16, 0, 0]); add(bx(1.32, 0.17, 0.36, 2, 0.06), S('', '#2c2830', 0.75), 0, 0.965, 0.76, g); add(tor(0.165, 0.018, 2 * PI, 32), S('', '#17151c', 0.5), -0.36, 1.03, 0.52, g, [-0.42, 0, 0]); add(cy(0.018, 0.018, 0.24, 8), hitam, -0.36, 0.985, 0.62, g, [1.15, 0, 0]);
   gab(g); let pintu; if (daun !== g) { gab(daun); const X = -sisi(0.7, 0.86); pintu = G(X, 0, 0.86, g); daun.position.set(-X, 0, -0.86); pintu.add(daun); pintu.rotation.y = buka; pintu.name = 'pintu'; }
+  // bayangan kontak (ambient occlusion) tepat di bawah kolong & keempat ban supaya mobil terasa menapak aspal
+  const texBayang = (A._texBayang ||= A.cv(256, 256, (c) => { const gr = c.createRadialGradient(128, 128, 6, 128, 128, 126); gr.addColorStop(0, 'rgba(0,0,0,0.92)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.48)'); gr.addColorStop(0.78, 'rgba(0,0,0,0.14)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, 256, 256); }));
+  const taruhBayang = (w, d, x, z, op, y = 0.004) => { const m = new THREE.MeshBasicMaterial({ map: texBayang, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); const q = new THREE.Mesh(A.pl(w, d), m); q.rotation.x = -PI / 2; q.position.set(x, y, z); q.castShadow = q.receiveShadow = false; q.userData.ndSkip = true; g.add(q); };
+  taruhBayang(2.25, 4.75, 0, 0, 0.62);
+  for (const s of [-1, 1]) for (const z of RODA) taruhBayang(0.44, 0.82, s * 0.735, z, 0.82, 0.005);
   nyala(A, nama, g.lampu); A.mobilJadi[kunci] = { g, warna, cat, lampu: g.lampu, pp }; return { g, pintu };
 }
 const cat2 = (A, w, dua = 0) => (A['cat' + w + dua] ||= new THREE.MeshPhysicalMaterial({ color: w, roughness: 0.38, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.15, side: dua ? THREE.DoubleSide : THREE.FrontSide }));

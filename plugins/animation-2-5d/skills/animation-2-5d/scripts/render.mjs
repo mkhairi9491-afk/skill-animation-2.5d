@@ -45,7 +45,7 @@ else { const sidik = (() => { const h = crypto.createHash('sha1'), j = (d) => fs
 const antre = [], KEL = cek ? 6 : 20; { let q = []; for (const f of sisa) { if (q.length && (q.length === KEL || Math.abs(f - q[q.length - 1]) > 30)) { antre.push(q); q = []; } q.push(f); } if (q.length) antre.push(q); }
 const TOT = sisa.size, N = Math.max(1, Math.min(8, +(arg('jendela') || Math.min(uk === 'tajam' ? 2 : 3, os.cpus().length))));
 // ---------- server kecil ----------
-const pegang = {}, W = {}, awas = new Set(); let sudah3d = false, layar = 'headless', t0 = 0, siap = 0, info = '', tutup = false; const T = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.ttf': 'font/ttf', '.jpg': 'image/jpeg', '.png': 'image/png' };
+const pegang = {}, W = {}, awas = new Set(); let sudah3d = false, layar = 'headless', t0 = 0, siap = 0, info = '', tutup = false; const T = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.ttf': 'font/ttf', '.jpg': 'image/jpeg', '.png': 'image/png', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream' };
 const srv = http.createServer((q, s) => { const u = new URL(q.url, 'http://x'), w = u.searchParams.get('w'), ok = (o) => { s.writeHead(200, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(o || {})); }; if (W[w]) W[w].t = Date.now();
   if (u.pathname === '/api/next') { if (!sisa.size) return ok({ selesai: 1 }); const a = antre.shift(); if (!a) return ok({ tunggu: 1 }); pegang[w] = a; return ok({ f: a }); }
   if (q.method === 'POST') { const B = []; q.on('data', (d) => B.push(d)); q.on('end', () => { const b = Buffer.concat(B);

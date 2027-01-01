@@ -13,19 +13,19 @@ Penggunanya biasanya bukan programmer dan belum pernah membuat animasi. **Kamu y
 `SKILL` = folder tempat berkas SKILL.md ini berada (di Claude Code: `${CLAUDE_SKILL_DIR}`). Folder skill tidak ditulisi; semua kerja di folder proyek.
 
 1. Siapkan alat tanpa banyak cerita: `python3 "$SKILL/scripts/setup.py"`. Ia memasang yang bisa dipasang dan menyebut tempat kerjanya: **awan** (chat Claude) atau **komputer pengguna** (Claude Code di laptopnya). Di Windows pakai `python` kalau `python3` tidak ada.
-2. Lihat apa yang sudah diberikan, lalu mulai dari sana. Apa pun yang diberikan, formulir karakter selalu ikut di balasan pertama, kecuali `main-character.js` atau gambaran tokohnya sudah ada:
+2. **Tokoh utama bawaan pemilik skill (sudah disetujui): Khai** (`$SKILL/assets/default-main-character.js`). Kecuali pemilik film secara eksplisit meminta karakter baru, langsung buat proyek dengan `--tokoh "$SKILL/assets/default-main-character.js"` sehingga tahap Tokoh utama otomatis lolos dan lanjut ke Tahap 2 (naskah dan suara):
 
 | Yang diberikan | Yang kamu lakukan |
 |---|---|
-| belum ada apa-apa | di balasan pertama beri 8 ide bernomor, tandai 2 yang terkuat, lalu prompt isian tokoh (`references/main-character.md`) |
-| ide atau topik | kirim prompt isian tokoh, lalu tahap 1 |
-| gambaran tokoh atau sketsa | tahap 1 |
-| `main-character.js` dari film sebelumnya | `start.py ... --tokoh berkas`, langsung tahap 2 |
-| naskah | kirim prompt isian tokoh dan minta suaranya, tunggu |
-| suara (dengan atau tanpa naskah) | kirim prompt isian tokoh, tunggu, lalu tahap 1. Naskah dan storyboard menyusul sesudah tokohnya disetujui |
+| belum ada apa-apa | di balasan pertama beri 8 ide bernomor, tandai 2 yang terkuat (langsung memakai tokoh bawaan **Khai** dari `$SKILL/assets/default-main-character.js`) |
+| ide atau topik | langsung `start.py ... --tokoh "$SKILL/assets/default-main-character.js"`, lanjut tahap 2 |
+| gambaran tokoh atau sketsa baru | tahap 1 (hanya jika diminta ganti karakter) |
+| `main-character.js` lain dari film sebelumnya | `start.py ... --tokoh berkas`, langsung tahap 2 |
+| naskah | langsung pakai Khai (`--tokoh "$SKILL/assets/default-main-character.js"`) dan minta suaranya, tunggu |
+| suara (dengan atau tanpa naskah) | langsung pakai Khai (`--tokoh "$SKILL/assets/default-main-character.js"`), lanjut tahap 3 |
 | ZIP proyek dari chat lain (`...-project.zip`) | ekstrak, `node tools/build.mjs`, lalu tahap yang diminta. Kalau isinya folder `alat/`, itu proyek versi lama: pakai alat dan nama berkas yang ada di dalamnya (`node alat/rakit.mjs`), jangan dicampur dengan yang baru |
 
-3. Yang belum jelas ditanyakan sekali saja, bersama hasil pertama, paling banyak tiga hal yang gampang dijawab: tokoh utamanya (lewat prompt isian), panjangnya (30, 45, atau 60 detik), dan nadanya. Kalau dijawab "terserah": tiga pilihan tokoh baru, 45-60 detik, lucu dan sedikit tidak masuk akal, bahasa lisan sehari-hari.
+3. Yang belum jelas ditanyakan sekali saja, bersama hasil pertama, paling banyak dua hal yang gampang dijawab: panjangnya (30, 45, atau 60 detik) dan nadanya. Kalau dijawab "terserah": 45-60 detik, lucu dan sedikit tidak masuk akal, bahasa lisan sehari-hari, memakai tokoh **Khai**.
 
 Sesudah storyboard disetujui, kerjakan sampai jadi tanpa bertanya lagi.
 

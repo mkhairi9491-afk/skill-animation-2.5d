@@ -56,6 +56,24 @@ Impor di `web/world.js`, panggil di `bangun()`, tampilkan lewat `world.p`:
 - `import { hewan, kucing } from './animals.js'`: `hewan(A)` membuat `kucingA`, `kucingB`, `merpati`, `bolaP`.
 - `import { kambing } from './goat.js'`: `kambing(A)`.
 - `import { mobilHD } from './car.js'`: `mobilHD(A, 'mobilP', { bentuk: 'hatch', warna: '#d8231c', plat: 'B 46 YO' })`. Tambahkan `buka: 0` kalau pintu sopirnya perlu dibuka lewat `world.pintu`.
+- `import { muatGLB } from './glb.js'`: muat model 3D `.glb` (glTF 2.0 biner) asli hasil Blender/Tripo/aset berlisensi tanpa `npm install`, otomatis menapak di `y = 0` lengkap dengan bayangan kontak dan PBR/tekstur tertanam:
+  ```js
+  muatGLB(A, 'motorSport', './models/motor-sport.glb', { panjang: 2.05, putarY: 0, env: 1.45, clearcoat: 0.6 });
+  ```
+- `import { nmaxHD } from './nmax.js'`: **Yamaha NMAX 155 HD siap pakai** dari `./models/nmax.glb` (58 mesh / 160k segitiga) lengkap dengan livery cat metalik clearcoat, lampu LED depan/belakang & sein menyala, visor gelap transparan, tekstur karbon dek, spion cermin, plat nomor custom, bayangan kontak AO, serta pemisahan standar otomatis (`Mesh_0075.rip`):
+  ```js
+  for (const nm of ['motorA', 'motorO']) { if (A.P[nm]) { A.W.remove(A.P[nm]); delete A.P[nm]; } }
+  const nmaxA = nmaxHD(A, 'motorA', { warna: '#be1c28', aksen: '#222630', velg: '#d8a642', plat: 'B 4 RMY', panjang: 1.98, env: 1.75 });
+  const nmaxO = nmaxHD(A, 'motorO', { warna: '#18b848', aksen: '#1a1e24', velg: '#c89b38', plat: 'G 4 BUT', panjang: 1.98, env: 1.75 });
+  A.tiap((s) => {
+    const kk = s.kaki || [], st = s.standar;
+    for (const [nm, nx] of [['motorA', nmaxA], ['motorO', nmaxO]]) {
+      if (nx.setStandar) nx.setStandar(Array.isArray(st) ? st.includes(nm) : st && nm in st ? !!st[nm] : !kk.includes(nm));
+    }
+  });
+  ```
+  Sudah dilengkapi `exactBounds` (menghitung batas vertex langsung karena mesh ban depan `Mesh_0016.rip.002` berotasi internal `X -120°`), otomatis menurunkan & meratakan **kedua ban ke `y = 0`** saat standar naik (`melaju`), bertumpu di standar tengah saat parkir, 2 bayangan kontak AO gelap ketat tepat di bawah ban depan & belakang, plat depan rapat di hidung motor (`panjang * 0.355`), dan `castShadow = false` pada visor transparan agar tidak menaruh bayangan kotak di wajah pengendara.
+  Model `.glb` yang sangat halus (>150k segitiga) kadang memicu peringatan tepi datar di kaca spion pada `--periksa-3d`; bila bentuk aslinya sudah mulus dan pengguna menyetujui, gunakan `--tetap` saat render akhir.
 
 Pakai hanya yang tampil di film; hewan berbulu membuat render lebih lama.
 

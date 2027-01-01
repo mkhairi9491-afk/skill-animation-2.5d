@@ -300,6 +300,23 @@ def drop(f=900): d=.16; t=T(d); return np.sin(2*np.pi*np.cumsum(f*(1+1.6*np.mini
 def splat(d=.5,lo=120,hi=2400): t=T(d); return (filt(noise(d),lo=lo,hi=hi)*(.6+.4*np.sin(2*np.pi*23*t))+.9*np.sin(2*np.pi*np.cumsum(150*np.exp(-t*14)+45)/SR))*np.exp(-t*8)
 # deras: mengalir deras
 def deras(d): t=T(d); return filt(noise(d),lo=250,hi=3600)*(.75+.25*np.sin(2*np.pi*11*t+np.sin(2*np.pi*3*t)))*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.35)
+# hujan: rintik hujan lembut dan alami (bed pink halus + percikan tetes kecil, ramah di telinga di bawah VO)
+def hujan(d):
+    t=T(d); n=len(t); X=np.fft.rfft(noise(d)); f=np.fft.rfftfreq(n,1/SR)
+    pink=X/np.sqrt(np.maximum(f,180)); pink*=1/(1+(f/2400)**3); pink*=1-1/(1+(f/160)**2)
+    bed=np.fft.irfft(pink,n); bed/=max(1e-9,np.sqrt(np.mean(bed**2)))
+    bed*=.11*(.86+.14*np.sin(2*np.pi*.35*t+.4)+.06*np.sin(2*np.pi*.8*t+1.7))
+    x=bed.copy()
+    for _ in range(int(d*28)):
+        u=rng.uniform(.05,max(.06,d-.08)); dt=rng.uniform(.018,.045); td=T(dt)
+        p=filt(noise(dt),lo=rng.uniform(1400,2600),hi=rng.uniform(3600,5200))*np.exp(-td*rng.uniform(95,165))
+        p/=max(1e-9,np.abs(p).max()); place_(x,p,u,rng.uniform(.03,.085))
+    for _ in range(int(d*8)):
+        u=rng.uniform(.08,max(.09,d-.12)); dt=.055; td=T(dt); f0=rng.uniform(620,1250)
+        dr=np.sin(2*np.pi*np.cumsum(f0*(1+.9*td/dt))/SR)*np.exp(-td*72)
+        place_(x,dr,u,rng.uniform(.025,.055))
+    fade=np.minimum(1,t/min(.45,d/3))*np.minimum(1,(d-t)/min(.6,d/3))
+    return x*fade
 # blub: tenggelam
 def blub(f=130): t=T(.16); return np.sin(2*np.pi*np.cumsum(f*(1+1.5*(t/.16)**2))/SR)*np.sin(np.pi*t/.16)**1.2
 

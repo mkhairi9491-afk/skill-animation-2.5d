@@ -30,8 +30,12 @@ export const PAGI_BASAH = { ...PAGI, az: 236, el: 24, bay: 14, mutu: { basah: 0.
 /** sedang hujan: pasangkan dengan properti hujan */
 export const HUJAN = { ...MENDUNG, mutu: { basah: 1, genang: 0.75, sinar: 0, pendar: 1, neon: 0.9, env: 1.1 } };
 /** malam kota: papan toko dan etalase menyala, semuanya terpantul. Wajib world.malam 1.3-1.6, 2-3 titik lampu berwarna dekat adegan, dan satu lampuMuka(x, z) untuk tokoh utamanya */
-export const MALAM_NEON = { ...MALAM, bay: 13, hemi: 0.75, kx: 1.85, rim: 1.25, mutu: { basah: 1, genang: 0.85, sinar: 1, pendar: 1, neon: 3.4, env: 1.3 } };
+export const MALAM_NEON = { ...MALAM, bay: 13, hemi: 0.75, kx: 1.85, rim: 1.25, cRim: '#ffd894', kRim: 0.68, mutu: { basah: 1, genang: 0.88, sinar: 1, pendar: 1.35, neon: 3.8, env: 1.45 } };
+/** malam sinematik dramatis (gaya balap neon / street night): kontras indigo dalam, pantulan aspal basah penuh, pendar neon kuat, dan rim light emas tegas di pinggir tokoh */
+export const MALAM_DRAMATIS = { ...MALAM, az: 118, el: 28, sky: '#4d5cb8', ground: '#241e3a', hemi: 0.65, sun: '#c0d0ff', sunI: 1.35, fog: '#141936', fogD: 0.015, top: '#070a24', hor: '#232d5e', awC: '#34407a', awS: '#12183a', ex: 1.04, sat: 1.12, con: 0.36, vig: 0.48, kx: 1.38, bay: 14, rim: 1.40, rimC: '#88c8ff', cRim: '#ffe09a', kRim: 0.72, mutu: { basah: 1, genang: 0.92, sinar: 1.2, pendar: 1.55, neon: 4.2, env: 1.55 } };
 /** dalam ruangan dengan lantai mengilap dan sinar jendela yang kelihatan di udara (set ruangan) */
 export const DALAM_KILAP = { ...DALAM, mutu: { licin: 0.8, sinar: 1, pendar: 1, env: 1.0, lantai: [0] } };
 /** satu titik lampu hangat di depan muka tokoh yang berdiri di (x, z), y = alasnya. Tanpa ini kulit di malam hari jadi abu-abu. titik: [lampuToko, lampuJalan, lampuMuka(-1.2, 2.2)] */
 export const lampuMuka = (x, z, y = 0, i = 7) => ({ c: '#ffcf98', i, p: [x - 0.6, y + 2.1, z + 1.6], d: 5 });
+/** lampu sorot/pantulan berwarna (mis. lampu lalu lintas hijau/merah di jalan basah, atau sorot depan motor) */
+export const lampuSorot = (x, y, z, c = '#2aff7a', i = 18, d = 9) => ({ c, i, p: [x, y, z], d });

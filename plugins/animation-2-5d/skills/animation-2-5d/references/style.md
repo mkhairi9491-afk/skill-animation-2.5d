@@ -56,6 +56,7 @@ Lihat `assets/reference-images/materials.jpg` (kiri tanpa, kanan dengan). Ketiga
 | `rimC` | warnanya. Bawaan warna matahari | malam: warna neon terdekat bagus |
 | `rimW` | lebarnya | bawaan 12 |
 | `rimA` | `[x, y]` arah datangnya di layar, misalnya `[-1, 0.4]` dari kiri atas | bawaan arah matahari |
+| `cRim`, `kRim` | warna & kuat *rim light* tepi karakter 2D (otomatis di `MALAM_NEON` dan `MALAM_DRAMATIS`) | bawaan `'#a28e5a'`, `0.56` |
 | `potret` | `[x, y, z]` titik di dekat mobil atau benda mengilap. Bodinya lalu memantulkan jalan, pohon, dan gedung yang sebenarnya, bukan langit polos | tinggi 1,2-1,8 m, 2-3 m dari bendanya |
 
 `potret` wajib untuk close-up mobil, motor, helm, dan logam di siang hari. Shot dengan `mutu` sudah memakainya sendiri; isi `potret` di sana hanya kalau pantulannya ingin diambil dari titik lain. Benda yang berdiri di titik itu (jarak di bawah 2,6 m) tidak ikut terpotret, jadi bodinya tidak memantulkan dirinya sendiri. Benda lain yang mengganggu: `grup.userData.tanpaPotret = true`.
@@ -71,6 +72,7 @@ Lihat `assets/reference-images/special-shots.jpg`. Dunia terlihat jauh lebih mah
 | `PAGI_BASAH` | pagi berkabut, genangan memantulkan langit | jalan terbuka, ada benda berwarna di belakang |
 | `HUJAN` | sedang hujan | pasangkan dengan properti hujan (contoh `hujan` di templat) |
 | `MALAM_NEON` | malam, toko menyala dan terpantul | `world.malam` 1,3-1,6, 2-3 `titik` lampu berwarna, dan `lampuMuka(x, z)` |
+| `MALAM_DRAMATIS` | malam kota kontras tinggi ala balap neon (pantulan basah penuh, pendar neon kuat, rim light emas tegas di karakter) | `world.malam` 1,5-1,8, `titik` lampu warna (`lampuSorot(x, y, z, '#2aff7a')`), dan `lampuMuka(x, z)` |
 | `DALAM_KILAP` | ruangan dengan lantai mengilap | set `ruangan`, kamera setinggi pinggang atau lebih rendah |
 
 ```js

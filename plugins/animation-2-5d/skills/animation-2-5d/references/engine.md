@@ -59,7 +59,8 @@ Kartu cuma menoleh kiri-kanan ke kamera, jadi kamera yang menukik lebih dari 45 
 |---|---|
 | `ant: [{ p, r }]` | antrean kendaraan ringan (maks 26): `lajur(x, zAwal, jumlah, arah, benih)` |
 | `pintu: { mobilA: 1.02 }` | sudut pintu sopir (mobilA, D, F, H bisa terbuka) |
-| `kaki: ['motorA']` | kaki pengendara tampil di motor |
+| `kaki: ['motorA']` | kaki pengendara tampil di motor (standar samping otomatis hilang) |
+| `standar: ['motorA']` atau `{ motorA: false }` | opsional: paksa tampil/sembunyi standar samping motor (bawaan otomatis: hilang saat ada di `kaki`, muncul saat berhenti) |
 | `bm: [boom, stik, ember, putar]`, `isi` | lengan ekskavator, ember berisi; `gali(s)` untuk gerak pelan |
 | `lk` 0-5, `malam` 0-1.3, `apil` 0/1/2 | lampu kerja, lampu toko, lampu lalu lintas |
 | `gel: [[x, y, z, jari, alpha]]` | gelombang di tanah (4 cincin) |
@@ -97,7 +98,7 @@ export const { SHOTS, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt } = film
 | `node tools/render.mjs --cek 12,40,88-120 [--langkah 3] [--ukuran penuh]` | gambar contoh ke `check/` |
 | `--ukuran tajam` | persis mutu video akhir: dihitung 1620 x 2880 lalu diperkecil ke 1080 x 1920. Untuk thumbnail dan memeriksa tekstur dari dekat |
 | tambah `--tajam` | tanpa blur gerak, untuk memeriksa tangan dan muka di tengah gerakan. Lihat juga beberapa frame TANPA ini, supaya blur yang salah tempat ketahuan |
-| `node render.mjs --ringan` | video akhir dihitung 1080 x 1920 saja: kira-kira dua kali lebih cepat, sedikit kurang tajam. Untuk laptop yang lambat |
+| `node render.mjs --ringan` | video akhir dihitung 1080 x 1920 saja: kira-kira dua kali lebih cepat, sedikit kurang tajam. Untuk laptop yang lambat. Di GPU terintegrasi (mis. Intel UHD), tambah `--jendela 1` agar aman dari frame hitam saat bloom berat |
 | `python3 tools/qc.py`, `node tools/collide.mjs 1` | gerbang mutu dan pemeriksa tabrakan (`checks.md`) |
 | `node tools/render.mjs --adegan THUMB --ukuran tajam` | adegan luar film, hasil PNG |
 | `python3 tools/sheet.py check/sheet.jpg check 0-240 4` | satukan untuk dilihat |
@@ -111,3 +112,22 @@ Tanpa GPU: ukuran kecil sekitar 0,4 detik per frame, setengah 1 detik, penuh 4-8
 - Benda tembus pandang (kaca buatan sendiri, garis cahaya, hujan) perlu `userData.ndSkip = true`, kalau tidak ia mengacaukan blur dan bayangan sudut.
 - Kabut, awan, dan pantulan ikut preset; jangan menambah latar gambar di belakang.
 - `build.mjs` tidak mengenal nama properti 3D; salah ketiknya dilaporkan saat render dengan tanda `!`.
+- **Blur kecepatan radial latar belakang (`bz` + `bd`) & bokeh dalam (`maxblur`):** untuk adegan balap/melaju cepat (gaya `sampel.mp4`), bungkus `camAt` dan `dofAt` dari hasil `film(...)` di `web/story.js` agar bangunan/latar tertarik blur radial sementara kendaraan di depan (`d < bd`) tetap tajam:
+  ```js
+  const _film = film({ TOTAL, ST, TR, N, lain: LAIN });
+  export const { SHOTS, shotAt, lightFor, actorsAt, worldAt } = _film;
+  export const camAt = (f) => {
+    const c = _film.camAt(f), sh = _film.shotAt(f)?.id;
+    return sh === '2A' ? { ...c, bz: 0.16, bd: 7.5 } : c;
+  };
+  export const dofAt = (f) => {
+    const d = _film.dofAt(f), sh = _film.shotAt(f)?.id;
+    return sh === '2A' ? { ...d, maxblur: 0.028 } : d;
+  };
+  ```
+- **Papan neon malam:** gunakan `emissive: '#ffffff', emissiveMap: tex` pada `MeshStandardMaterial` (bukan `emissive` warna polos) agar hanya huruf dan bingkai yang berpendar tajam sementara latar gelap tetap pekat.
+- **Efek asap lembut:** gunakan radial gradient ber-falloff cepat dengan opsi kartu `noDepth: true` agar tidak muncul batas lingkaran akibat `alphaTest: 0.02` pada `main.js`.
+- **Arah gerak kendaraan wajib maju:** `motorA`/`nmaxHD`/`mobil`/`bus` menghadap **`+z`** saat `ry = 0` dan **`-z`** saat `ry = Math.PI`. Setiap kali menganimasikan perpindahan `z`, cek `(z_akhir - z_awal) * Math.cos(ry) > 0` agar kendaraan tidak pernah melaju mundur.
+- **Kamera di belakang tokoh/pengendara wajib `back: 1`:** di setiap shot kejar belakang (lampu belakang/plat terlihat), selalu pasang `back: 1` pada opsi tokoh agar bagian belakang helm (`hb`) dan punggung baju yang digambar, bukan wajah/dasi/ID card terbalik.
+- **Posisi duduk & pengereman halus pada `nmaxHD`:** turunkan kartu pengendara `5.5 cm` (`a.p[1] - 0.055`) agar pas di jok NMAX; jaga tukik rem lembut (`rx <= 0.025`, jangan `0.10` agar ban belakang tidak terangkat); sejajarkan bekas ban `rem` dengan `ry` motor; dan tambahkan gerak bernapas/rebound/perubahan ekspresi supaya pengendara tidak diam membeku di shot pengereman panjang.
+- **Detail belakang `bus`:** bila kamera menyorot langsung belakang `bus` bawaan `world-sets.js`, tambahkan kaca belakang gelap, strip warna, bumper + garis bahaya merah-putih, lampu rem merah menyala, sein, dan plat nomor di `world.js` agar tidak tampak seperti kotak putih polos.

@@ -30,11 +30,11 @@ Tanpa ducking (musik yang turun-naik tiap ada suara) karena terdengar murahan da
 | Badan | `step sandal langkah clap claps gasp hmm bla crowd ooh tangis gemeletuk snore munch slurp whisp` |
 | Benda | `klik click tick tok tuk thunk ting bell bel beep buzz alarm besi es paper creak krek karet sekop crackle coin zzt dengung arrow pompa sq hidrolik` |
 | Kartun | `pop poof poofd bup boing bub sparkle terompet pfft` |
-| Cairan | `drop splat deras blub` |
+| Cairan | `drop splat deras hujan blub` |
 | Kendaraan | `klak tin honk motor diesel decit desis kota` |
 | Alam, hewan | `angin bird cicit kwak cricket lalat meow baa petok` |
 
-`whip`, `snap`, `tin`, `langkah`, `claps`, dan semua pola musik langsung menaruh dirinya, jadi tidak dibungkus `P(...)`. Keterangan dan parameter tiap bunyi ada di komentar `tools/sounds.py`.
+Untuk adegan hujan gunakan `hujan(d)` (bukan `deras(d)` yang terlalu keras/tajam) di kisaran `0.20–0.28` supaya nyaman di bawah VO. `whip`, `snap`, `tin`, `langkah`, `claps`, dan semua pola musik langsung menaruh dirinya, jadi tidak dibungkus `P(...)`. Keterangan dan parameter tiap bunyi ada di komentar `tools/sounds.py`.
 
 Keras yang lazim: langkah 0,3; klik penting 0,8-1; whip 0,4; klakson 0,25-0,35; suasana 0,03-0,1; guntur 0,9.
 

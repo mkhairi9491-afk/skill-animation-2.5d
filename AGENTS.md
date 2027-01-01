@@ -9,7 +9,9 @@ python3 plugins/animation-2-5d/skills/animation-2-5d/scripts/flow.py    # sebelu
 python3 tools/flow.py                                                   # di folder proyek, di awal setiap giliran
 ```
 
-**Balasan pertamamu selalu berisi formulir karakter** yang dicetak perintah pertama, apa pun yang diminta pengguna, kecuali ia melampirkan `main-character.js`. Kirim, lalu tunggu. Tokoh utama digambar dari jawabannya di `main-character.js`; jangan mengisinya sendiri dan jangan memakai tokoh bawaan. Semua alat gambar terkunci sampai pengguna menyetujui karakternya.
+**Tokoh utama bawaan pemilik skill (sudah disetujui): Khai.** Berkasnya ada di `main-character.js` (root repo) dan `plugins/animation-2-5d/skills/animation-2-5d/assets/default-main-character.js`. Saat membuat proyek baru, **langsung pakai Khai** lewat `start.py ... --tokoh "$SKILL/assets/default-main-character.js"` dan lewati formulir karakter (kecuali pemilik film secara eksplisit meminta mengganti karakter).
+
+**Balasan pertamamu** hanya mengirim formulir karakter jika pemilik film secara eksplisit meminta membuat karakter baru selain Khai. Kalau memakai Khai, tahap Tokoh utama langsung lolos dan lanjut ke naskah/suara.
 
 Kerjakan hanya tahap yang ditampilkan. Kalau tertulis BERHENTI, akhiri giliranmu dan tunggu jawaban pengguna. Jangan menulis mesin animasi sendiri, memakai generator gambar, atau membuat suara sendiri.
 
